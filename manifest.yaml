@@ -1,0 +1,136 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-act
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Policy implementation and weights
+    source: huggingface/lerobot (ACT)
+    url: https://github.com/huggingface/lerobot
+    license: Apache-2.0
+  - component: Original ACT paper code
+    source: tonyzhaozh/act
+    url: https://github.com/tonyzhaozh/act
+    license: MIT
+conversion_inputs:
+  included:
+  - path: conversion/assets/act-aloha-sim-transfer-cube-policy/act-aloha-sim-transfer-cube-policy.onnx
+    size: 132483758
+    sha256: 3d37fcca97614e18540d2c76b12d79f1f8e87bedfce5d75cc8e6dba76f22f462
+  not_included: []
+tasks:
+  policy:
+  - act-aloha-sim-transfer-cube-policy
+models:
+  act-aloha-sim-transfer-cube-policy:
+    task: policy
+    chips:
+      a1000:
+        parts:
+        - package: act-aloha-sim-transfer-cube-policy-a1000
+          stage: null
+          path: model/a1000/act-aloha-sim-transfer-cube-policy-a1000
+          config: conversion/configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml
+          benchmark: benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md
+          model_uid: 2787011428
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 480
+            - 640
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 640
+            - 480
+            - 3
+            - 1
+          - name: state
+            shape:
+            - 1
+            - 14
+            - 1
+            - 1
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 1
+            - 1
+            - 1
+          n_outputs: 1
+          size: 35703303
+          files:
+            act-aloha-sim-transfer-cube-policy.ModelGraph.bin: 516a4f4f51368e7a31b2f295ee7119f85b7e5a597b12d1fee7ed0de1113dca93
+            act-aloha-sim-transfer-cube-policy.ModelGraph.bin.txt: b33e2a8b4ae6adb6b73f8e84997d0bb1a5057b7172d96e6e0c88d4f2b13c402e
+            act-aloha-sim-transfer-cube-policy.meta: e5706d6ce48fc1725cce03e45d8bfe85dd0add86fc854b7ad4bed524dc918c49
+            act-aloha-sim-transfer-cube-policy.sdag.bin: 0d6e97033065e18f5a6c54a61b5f0b3aa5635dbba8033b2a43914ff28860cee1
+            weights.bin: 0b4f36dede5b82178c0fd4a89c09f36dbfb5833e317126554c2320d02829cc28
+          board_status: supported
+      c1200:
+        parts:
+        - package: act-aloha-sim-transfer-cube-policy-c1200
+          stage: null
+          path: model/c1200/act-aloha-sim-transfer-cube-policy-c1200
+          config: conversion/configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml
+          benchmark: benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md
+          model_uid: 721488080
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 480
+            - 640
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 640
+            - 480
+            - 3
+            - 1
+          - name: state
+            shape:
+            - 1
+            - 1
+            - 1
+            - 14
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 16
+            - 1
+            - 1
+            - 1
+          n_outputs: 1
+          size: 56665953
+          files:
+            act-aloha-sim-transfer-cube-policy.ModelGraph.bin: f9ef23176b457dc52b9d4fe55d436f53023bafb7ce84b459cae17baf96b4a0ad
+            act-aloha-sim-transfer-cube-policy.ModelGraph.bin.txt: 27d02ec520cde34ff90cb09409f83cdf9ec8cfaddb2ea5577e81dd30488d2325
+            act-aloha-sim-transfer-cube-policy.meta: 8e3aafb3b5b5dd30fd05659318f45d9a8726412fc35c3ca4f3dcd57faca480f1
+            act-aloha-sim-transfer-cube-policy.sdag.bin: b98940bda185fe27373b92a7791ae335927188a96edeedaf4474d1bf3b0cf543
+            weights.bin: 2d1b8bce3395eaa3b99301fb5cb4da976d5939f63b6f9935b1e052494e5f4c0d
+          board_status: supported
