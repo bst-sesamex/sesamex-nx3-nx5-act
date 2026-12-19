@@ -19,7 +19,7 @@ bstnnx_run --config configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/polic
 
 ## Compile configs
 
-| Chip | Package | Config | Float model (`model_path`) | Included | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Included | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `act-aloha-sim-transfer-cube-policy-a1000` | [configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml](configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml) | `./assets/act-aloha-sim-transfer-cube-policy/act-aloha-sim-transfer-cube-policy.onnx` | Yes | `./calibration_npy/image` |
-| C1200 | `act-aloha-sim-transfer-cube-policy-c1200` | [configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml](configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml) | `./assets/act-aloha-sim-transfer-cube-policy/act-aloha-sim-transfer-cube-policy.onnx` | Yes | `./calibration_npy/image` |
+| NX-3000-D008-M | `act-aloha-sim-transfer-cube-policy-a1000` | [configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml](configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml) | `./assets/act-aloha-sim-transfer-cube-policy/act-aloha-sim-transfer-cube-policy.onnx` | Yes | `./calibration_npy/image` |
+| NX-5000-D016-M | `act-aloha-sim-transfer-cube-policy-c1200` | [configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml](configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml) | `./assets/act-aloha-sim-transfer-cube-policy/act-aloha-sim-transfer-cube-policy.onnx` | Yes | `./calibration_npy/image` |

@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # ACT (Action Chunking with Transformers)
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Robotic imitation learning policy ACT (`lerobot/act_aloha_sim_transfer_cube_human`), mapping a 640x480 camera frame and 14-dim joint state to a 100x14 action chunk. Models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Robotic imitation learning policy ACT (`lerobot/act_aloha_sim_transfer_cube_human`), mapping a 640x480 camera frame and 14-dim joint state to a 100x14 action chunk. Models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent calls/s | NX-5 (C1200) equivalent calls/s |
+| Model | Task | Input | Parts | NX-3000-D008-M (calls/s) | NX-5000-D016-M (calls/s) |
 |-|-|-|-:|-:|-:|
 | `act-aloha-sim-transfer-cube-policy` | Robotic policy | 1x3x480x640 | 1 | [24.84](benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md) | [21.62](benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md) |
 
@@ -33,7 +33,7 @@ Each package runs with random inputs and batch size 1. After one warm-up, a mono
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `act-aloha-sim-transfer-cube-policy` | ALOHA held-out / Stage 301 | Action cosine / MAE (14-ch) | 1.000 / 0.00950 | 0.9991 / - | 0.9999 / 0.00964 |
 
@@ -41,10 +41,10 @@ For the evaluation method, see [evaluator/README.md](./evaluator/README.md).
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-a1000` | 34.0 MiB | [1](conversion/configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml) | [1](benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md) |
-| C1200 | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-c1200` | 54.0 MiB | [1](conversion/configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml) | [1](benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md) |
+| NX-3000-D008-M | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-a1000` | 34.0 MiB | [1](conversion/configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml) | [1](benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md) |
+| NX-5000-D016-M | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-c1200` | 54.0 MiB | [1](conversion/configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml) | [1](benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -75,10 +75,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on Kalos or `CHIP=c1200` on Aura.
+Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on NX-3000-D008-M or `CHIP=c1200` on NX-5000-D016-M.
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3 where supported)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M where supported)
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" act-aloha-sim-transfer-cube-policy

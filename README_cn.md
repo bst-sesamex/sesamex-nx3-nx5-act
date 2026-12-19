@@ -2,9 +2,9 @@
 
 # ACT（Action Chunking with Transformers）
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-机器人模仿学习策略模型 ACT（LeRobot `act_aloha_sim_transfer_cube_human`），输入 640x480 相机图像与 14 维关节状态，输出 100x14 动作块。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+机器人模仿学习策略模型 ACT（LeRobot `act_aloha_sim_transfer_cube_human`），输入 640x480 相机图像与 14 维关节状态，输出 100x14 动作块。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -23,7 +23,7 @@
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算次/秒 | NX-5（C1200）折算次/秒 |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (次/秒) | NX-5000-D016-M (次/秒) |
 |-|-|-|-:|-:|-:|
 | `act-aloha-sim-transfer-cube-policy` | 具身/运控策略 | 1x3x480x640 | 1 | [24.84](benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md) | [21.62](benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md) |
 
@@ -33,7 +33,7 @@
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `act-aloha-sim-transfer-cube-policy` | ALOHA held-out / Stage 301 | Action cosine / MAE (14-ch) | 1.000 / 0.00950 | 0.9991 / - | 0.9999 / 0.00964 |
 
@@ -41,10 +41,10 @@
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-a1000` | 34.0 MiB | [1](conversion/configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml) | [1](benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md) |
-| C1200 | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-c1200` | 54.0 MiB | [1](conversion/configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml) | [1](benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md) |
+| NX-3000-D008-M | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-a1000` | 34.0 MiB | [1](conversion/configs/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.yaml) | [1](benchmarks/a1000/act-aloha-sim-transfer-cube-policy-a1000/policy.md) |
+| NX-5000-D016-M | `act-aloha-sim-transfer-cube-policy` | `act-aloha-sim-transfer-cube-policy-c1200` | 54.0 MiB | [1](conversion/configs/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.yaml) | [1](benchmarks/c1200/act-aloha-sim-transfer-cube-policy-c1200/policy.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -75,10 +75,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。Kalos 上设 `CHIP=a1000`，Aura 上设 `CHIP=c1200`。
+在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。NX-3000-D008-M 上设 `CHIP=a1000`，NX-5000-D016-M 上设 `CHIP=c1200`。
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" act-aloha-sim-transfer-cube-policy
